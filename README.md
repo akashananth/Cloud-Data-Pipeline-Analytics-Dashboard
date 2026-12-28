@@ -97,7 +97,11 @@ Cloud_Data_Pipeline_Analytics_Dashboard/
 ## Run With Docker
 
 ```bash
+cp .env.example .env   # then set your own DB_PASSWORD in .env
 docker-compose up --build
+```
+
+The ETL notebook reads the same `.env` file and needs `pip install python-dotenv`.
 
 API will be available at:
 http://localhost:8000
@@ -110,7 +114,7 @@ Power BI Connection
 | Port     | `5432`      |
 | Database | `salesdb`   |
 | User     | `postgres`  |
-| Password | `postgres`  |
+| Password | value of `DB_PASSWORD` in your `.env` |
 
 Power BI Connection
 

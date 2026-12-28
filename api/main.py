@@ -6,10 +6,10 @@ from psycopg2.extras import RealDictCursor
 
 # === Database configuration ===
 DB_HOST = os.getenv("DB_HOST", "localhost")
-DB_NAME = "salesdb"
-DB_USER = "postgres"
-DB_PASSWORD = "postgres"
-DB_PORT = "5432"
+DB_NAME = os.getenv("DB_NAME", "salesdb")
+DB_USER = os.getenv("DB_USER", "postgres")
+DB_PASSWORD = os.environ["DB_PASSWORD"]  # required: set it in .env
+DB_PORT = os.getenv("DB_PORT", "5432")
 
 
 def get_connection():
